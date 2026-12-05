@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- LOGIN (halaman pertama, ada logo) -->
+  <div class="hal aktif" id="login">
+    <div class="login">
+      <svg class="logo" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Portal Mahasiswa">
+        <circle cx="300" cy="300" r="280" fill="#2F6FED"/>
+        <path d="M300 150 L470 230 L300 310 L130 230 Z" fill="#fff"/>
+        <path d="M200 290 L200 365 Q300 425 400 365 L400 290 L300 340 Z" fill="#fff"/>
+        <rect x="457" y="236" width="12" height="100" rx="6" fill="#fff"/>
+        <circle cx="463" cy="352" r="16" fill="#fff"/>
+      </svg>
+      <div class="nama">PORTAL MAHASISWA</div>
+      <div class="tag">Biodata &middot; Persyaratan &middot; Pembayaran</div>
+      <form onsubmit="return masuk(event)">
+        <label for="user">Username / NIM</label>
+        <input type="text" id="user" placeholder="Masukkan NIM">
+        <label for="pass">Password</label>
+        <input type="password" id="pass" placeholder="Masukkan password">
+        <button type="submit" class="tombol">Masuk</button>
+      </form>
+      <p class="info">Akun contoh: mahasiswa / 12345</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="hal" id="dashboard">
+    <div class="bar">Dashboard</div>
+    <div class="isi">
+      <h2>Halo, <span id="namaUser">Mahasiswa</span></h2>
+      <button class="menu" onclick="buka('biodata')"><span class="bulat" style="background:#2f6fed"></span>Biodata Mahasiswa</button>
+      <button class="menu" onclick="buka('persyaratan')"><span class="bulat" style="background:#1d9e75"></span>Persyaratan</button>
+      <button class="menu" onclick="buka('pembayaran')"><span class="bulat" style="background:#e08a1e"></span>Pembayaran</button>
+      <button class="keluar" onclick="buka('login')">Keluar</button>
+    </div>
+  </div>
+
+  <!-- BIODATA MAHASISWA -->
+  <div class="hal" id="biodata">
+    <div class="bar"><button onclick="buka('dashboard')">&larr;</button>Biodata Mahasiswa</div>
+    <div class="isi">
+      <div class="foto"></div>
+      <input type="text" id="nama" placeholder="Nama lengkap">
+      <input type="text" id="nim" placeholder="NIM">
+      <input type="text" placeholder="Program studi">
+      <input type="text" placeholder="Kelas">
+      <input type="tel" placeholder="Nomor HP">
+      <input type="text" placeholder="Alamat">
+      <button class="tombol" onclick="simpan()">Simpan</button>
+    </div>
+  </div>
+
+  <!-- PERSYARATAN -->
+  <div class="hal" id="persyaratan">
+    <div class="bar"><button onclick="buka('dashboard')">&larr;</button>Persyaratan</div>
+    <div class="isi">
+      <h2>Berkas wajib</h2>
+      <div class="berkas"><span class="titik ok"></span>Ijazah</div>
+      <div class="berkas"><span class="titik ok"></span>Kartu keluarga</div>
+      <div class="berkas"><span class="titik ok"></span>KTP</div>
+      <div class="berkas"><span class="titik" id="titikFoto"></span>Pas foto 3x4</div>
+      <input type="file" id="fileFoto" accept="image/*" hidden onchange="fotoDipilih()">
+      <button class="tombol garis" onclick="document.getElementById('fileFoto').click()">Unggah berkas</button>
+      <button class="tombol" onclick="alert('Berkas berhasil dikirim.')">Kirim berkas</button>
+    </div>
+  </div>
+
+  <!-- PEMBAYARAN -->
+  <div class="hal" id="pembayaran">
+    <div class="bar"><button onclick="buka('dashboard')">&larr;</button>Pembayaran</div>
+    <div class="isi">
+      <h2>Tagihan</h2>
+      <div class="tagihan"><small>Uang pendaftaran</small><strong>Rp 500.000</strong></div>
+      <span class="status" id="status">Belum lunas</span>
+      <div class="sub">Metode pembayaran</div>
+      <select id="metode">
+        <option>Transfer bank</option>
+        <option>E-wallet</option>
+      </select>
+      <button class="tombol" style="margin-top:80px" onclick="bayar()">Bayar sekarang</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
